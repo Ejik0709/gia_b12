@@ -1,0 +1,868 @@
+USE [master]
+GO
+/****** Object:  Database [b12]    Script Date: 10.12.2026 10:30:42 ******/
+CREATE DATABASE [b12]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'b12', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\DATA\b12.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'b12_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL15.SQLEXPRESS\MSSQL\DATA\b12_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT
+GO
+ALTER DATABASE [b12] SET COMPATIBILITY_LEVEL = 150
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [b12].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [b12] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [b12] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [b12] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [b12] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [b12] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [b12] SET AUTO_CLOSE ON 
+GO
+ALTER DATABASE [b12] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [b12] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [b12] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [b12] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [b12] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [b12] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [b12] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [b12] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [b12] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [b12] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [b12] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [b12] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [b12] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [b12] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [b12] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [b12] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [b12] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [b12] SET  MULTI_USER 
+GO
+ALTER DATABASE [b12] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [b12] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [b12] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [b12] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [b12] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [b12] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [b12] SET QUERY_STORE = OFF
+GO
+USE [b12]
+GO
+/****** Object:  Table [dbo].[ComponentProducts_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ComponentProducts_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Name_Comp] [nvarchar](255) NOT NULL,
+	[Name_Prod] [nvarchar](255) NOT NULL,
+	[quantity_prod] [float] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Components_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Components_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Named_components] [nvarchar](255) NOT NULL,
+	[Type_components] [nvarchar](255) NOT NULL,
+	[Prices] [float] NOT NULL,
+	[quantity_sklad] [float] NOT NULL,
+	[min_quantity] [float] NOT NULL,
+	[quantity_pack] [float] NOT NULL,
+	[izmerenie] [nvarchar](255) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ComponentSuppliers_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ComponentSuppliers_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[name_compon] [nvarchar](255) NOT NULL,
+	[diler] [nvarchar](255) NOT NULL,
+	[zakupoch_cenz] [float] NOT NULL,
+	[postavka_day] [float] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ComponentTypes_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ComponentTypes_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[type_comp] [nvarchar](255) NULL,
+	[procent_poter] [nvarchar](255) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProductionPlan_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductionPlan_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[period] [nvarchar](255) NOT NULL,
+	[name_prod_plan] [nvarchar](255) NOT NULL,
+	[plan_kolvo] [float] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Products_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Products_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[artikul] [nvarchar](255) NOT NULL,
+	[type_prod] [nvarchar](255) NOT NULL,
+	[named_prod] [nvarchar](255) NOT NULL,
+	[min_price_partner] [float] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProductTypes_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductTypes_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[type_prod_type] [nvarchar](255) NOT NULL,
+	[koaff_type_prod] [float] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Roles_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Roles_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Id_role] [float] NOT NULL,
+	[named_role] [nvarchar](255) NOT NULL,
+	[opisanie] [nvarchar](255) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Suppliers_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Suppliers_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[Named_suppliers] [nvarchar](255) NOT NULL,
+	[type_suppliers] [nvarchar](255) NOT NULL,
+	[INN] [nvarchar](255) NOT NULL,
+	[raiting] [float] NOT NULL,
+	[date_start_work] [nvarchar](255) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users_uses]    Script Date: 10.12.2026 10:30:42 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users_uses](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[login] [nvarchar](255) NOT NULL,
+	[password] [nvarchar](255) NOT NULL,
+	[role] [nvarchar](255) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[ComponentProducts_uses] ON 
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (1, N'Алюминиевая рама City S', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (2, N'Колёса 28 дюймов комплект', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (3, N'Механический тормоз комплект', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (4, N'Кассета 9 скоростей', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (5, N'Цепь 9 скоростей', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (6, N'Шатуны 170 мм комплект', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (7, N'Руль городской алюминиевый', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (8, N'Вынос руля 90 мм', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (9, N'Подседельный штырь 27.2', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (10, N'Седло комфорт', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (11, N'Фара передняя LED', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (12, N'Фонарь задний LED', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (13, N'Крылья пластиковые 28', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (14, N'Болты крепёжные набор', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (15, N'Коробка транспортировочная', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (16, N'Защитный упаковочный комплект', N'VeloMotion City 28 S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (17, N'Алюминиевая рама City M', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (18, N'Колёса 28 дюймов комплект', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (19, N'Механический тормоз комплект', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (20, N'Кассета 9 скоростей', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (21, N'Цепь 9 скоростей', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (22, N'Шатуны 170 мм комплект', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (23, N'Руль городской алюминиевый', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (24, N'Вынос руля 90 мм', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (25, N'Подседельный штырь 27.2', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (26, N'Седло комфорт', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (27, N'Фара передняя LED', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (28, N'Фонарь задний LED', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (29, N'Крылья пластиковые 28', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (30, N'Болты крепёжные набор', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (31, N'Коробка транспортировочная', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (32, N'Защитный упаковочный комплект', N'VeloMotion City 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (33, N'Алюминиевая рама Touring M', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (34, N'Колёса 28 дюймов комплект', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (35, N'Гидравлический тормоз комплект', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (36, N'Кассета 10 скоростей', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (37, N'Цепь 10 скоростей', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (38, N'Шатуны 170 мм комплект', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (39, N'Руль туристический алюминиевый', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (40, N'Вынос руля 90 мм', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (41, N'Подседельный штырь 27.2', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (42, N'Седло спортивное', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (43, N'Фара передняя LED', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (44, N'Фонарь задний LED', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (45, N'Багажник алюминиевый', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (46, N'Болты крепёжные набор', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (47, N'Коробка транспортировочная', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (48, N'Защитный упаковочный комплект', N'VeloMotion Tour 28 M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (49, N'Алюминиевая рама Touring L', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (50, N'Колёса 28 дюймов комплект', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (51, N'Гидравлический тормоз комплект', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (52, N'Кассета 10 скоростей', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (53, N'Цепь 10 скоростей', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (54, N'Шатуны 170 мм комплект', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (55, N'Руль туристический алюминиевый', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (56, N'Вынос руля 90 мм', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (57, N'Подседельный штырь 27.2', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (58, N'Седло спортивное', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (59, N'Фара передняя LED', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (60, N'Фонарь задний LED', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (61, N'Багажник алюминиевый', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (62, N'Болты крепёжные набор', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (63, N'Коробка транспортировочная', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (64, N'Защитный упаковочный комплект', N'VeloMotion Tour 28 L', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (65, N'Стальная рама Kids 20', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (66, N'Колёса 26 дюймов комплект', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (67, N'Механический тормоз комплект', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (68, N'Кассета 9 скоростей', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (69, N'Цепь 9 скоростей', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (70, N'Шатуны 170 мм комплект', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (71, N'Руль городской алюминиевый', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (72, N'Подседельный штырь 27.2', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (73, N'Седло комфорт', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (74, N'Фара передняя LED', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (75, N'Фонарь задний LED', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (76, N'Болты крепёжные набор', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (77, N'Коробка транспортировочная', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (78, N'Защитный упаковочный комплект', N'VeloMotion Kids 20', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (79, N'Алюминиевая рама City S', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (80, N'Колёса 28 дюймов комплект', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (81, N'Механический тормоз комплект', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (82, N'Кассета 9 скоростей', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (83, N'Цепь 9 скоростей', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (84, N'Шатуны 170 мм комплект', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (85, N'Руль городской алюминиевый', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (86, N'Вынос руля 90 мм', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (87, N'Подседельный штырь 27.2', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (88, N'Седло комфорт', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (89, N'Фара передняя LED', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (90, N'Фонарь задний LED', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (91, N'Крылья пластиковые 28', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (92, N'Багажник алюминиевый', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (93, N'Болты крепёжные набор', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (94, N'Коробка транспортировочная', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (95, N'Защитный упаковочный комплект', N'VeloMotion City Comfort S', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (96, N'Алюминиевая рама City M', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (97, N'Колёса 28 дюймов комплект', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (98, N'Механический тормоз комплект', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (99, N'Кассета 9 скоростей', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (100, N'Цепь 9 скоростей', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (101, N'Шатуны 170 мм комплект', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (102, N'Руль городской алюминиевый', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (103, N'Вынос руля 90 мм', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (104, N'Подседельный штырь 27.2', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (105, N'Седло комфорт', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (106, N'Фара передняя LED', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (107, N'Фонарь задний LED', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (108, N'Крылья пластиковые 28', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (109, N'Багажник алюминиевый', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (110, N'Болты крепёжные набор', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (111, N'Коробка транспортировочная', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (112, N'Защитный упаковочный комплект', N'VeloMotion City Comfort M', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (113, N'Набор шестигранников', N'Набор базового обслуживания', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (114, N'Смазка для цепи 100 мл', N'Набор базового обслуживания', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (115, N'Коробка транспортировочная', N'Набор базового обслуживания', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (116, N'Набор шестигранников', N'Набор дорожного ремонта', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (117, N'Смазка для цепи 100 мл', N'Набор дорожного ремонта', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (118, N'Болты крепёжные набор', N'Набор дорожного ремонта', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (119, N'Коробка транспортировочная', N'Набор дорожного ремонта', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (120, N'Алюминиевая рама Touring L', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (121, N'Колёса 28 дюймов комплект', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (122, N'Гидравлический тормоз комплект', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (123, N'Кассета 10 скоростей', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (124, N'Цепь 10 скоростей', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (125, N'Шатуны 170 мм комплект', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (126, N'Руль туристический алюминиевый', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (127, N'Вынос руля 90 мм', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (128, N'Подседельный штырь 27.2', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (129, N'Седло спортивное', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (130, N'Фара передняя LED', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (131, N'Фонарь задний LED', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (132, N'Багажник алюминиевый', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (133, N'Крылья пластиковые 28', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (134, N'Болты крепёжные набор', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (135, N'Коробка транспортировочная', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (136, N'Защитный упаковочный комплект', N'VeloMotion Tour Expedition', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (137, N'Алюминиевая рама City S', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (138, N'Колёса 28 дюймов комплект', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (139, N'Механический тормоз комплект', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (140, N'Кассета 9 скоростей', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (141, N'Цепь 9 скоростей', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (142, N'Руль городской алюминиевый', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (143, N'Вынос руля 90 мм', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (144, N'Подседельный штырь 27.2', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (145, N'Седло комфорт', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (146, N'Болты крепёжные набор', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (147, N'Коробка транспортировочная', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (148, N'Защитный упаковочный комплект', N'VeloMotion City Lite', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (149, N'Алюминиевая рама City M', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (150, N'Колёса 28 дюймов комплект', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (151, N'Механический тормоз комплект', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (152, N'Кассета 9 скоростей', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (153, N'Цепь 9 скоростей', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (154, N'Шатуны 170 мм комплект', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (155, N'Руль городской алюминиевый', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (156, N'Вынос руля 90 мм', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (157, N'Подседельный штырь 27.2', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (158, N'Седло комфорт', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (159, N'Фара передняя LED', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (160, N'Фонарь задний LED', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (161, N'Крылья пластиковые 28', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (162, N'Багажник алюминиевый', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (163, N'Болты крепёжные набор', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (164, N'Коробка транспортировочная', N'VeloMotion Urban Plus', 1)
+GO
+INSERT [dbo].[ComponentProducts_uses] ([id], [Name_Comp], [Name_Prod], [quantity_prod]) VALUES (165, N'Защитный упаковочный комплект', N'VeloMotion Urban Plus', 1)
+GO
+SET IDENTITY_INSERT [dbo].[ComponentProducts_uses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Components_uses] ON 
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (1, N'Алюминиевая рама City S', N'Рама', 12500, 28, 10, 2, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (2, N'Алюминиевая рама City M', N'Рама', 12800, 24, 10, 2, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (3, N'Алюминиевая рама Touring M', N'Рама', 15200, 18, 8, 2, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (4, N'Алюминиевая рама Touring L', N'Рама', 15600, 16, 8, 2, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (5, N'Стальная рама Kids 20', N'Рама', 9800, 22, 8, 2, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (6, N'Колёса 28 дюймов комплект', N'Колёсная группа', 8200, 40, 12, 2, N'компл')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (7, N'Колёса 26 дюймов комплект', N'Колёсная группа', 7600, 26, 10, 2, N'компл')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (8, N'Диск тормозной 160 мм', N'Тормозная система', 650, 160, 60, 20, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (9, N'Гидравлический тормоз комплект', N'Тормозная система', 4200, 44, 16, 2, N'компл')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (10, N'Механический тормоз комплект', N'Тормозная система', 2800, 54, 20, 2, N'компл')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (11, N'Кассета 9 скоростей', N'Трансмиссия', 1850, 88, 30, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (12, N'Кассета 10 скоростей', N'Трансмиссия', 2450, 62, 20, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (13, N'Цепь 9 скоростей', N'Трансмиссия', 1100, 120, 40, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (14, N'Цепь 10 скоростей', N'Трансмиссия', 1450, 96, 30, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (15, N'Шатуны 170 мм комплект', N'Трансмиссия', 3600, 38, 12, 4, N'компл')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (16, N'Руль городской алюминиевый', N'Рулевая группа', 1350, 70, 25, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (17, N'Руль туристический алюминиевый', N'Рулевая группа', 1680, 52, 20, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (18, N'Вынос руля 90 мм', N'Рулевая группа', 980, 76, 25, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (19, N'Подседельный штырь 27.2', N'Сиденье и подседел', 870, 84, 30, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (20, N'Седло комфорт', N'Сиденье и подседел', 1260, 58, 20, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (21, N'Седло спортивное', N'Сиденье и подседел', 1490, 46, 16, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (22, N'Фара передняя LED', N'Электрооборудование', 740, 90, 30, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (23, N'Фонарь задний LED', N'Электрооборудование', 520, 104, 35, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (24, N'Крылья пластиковые 28', N'Аксессуары', 890, 66, 24, 10, N'компл')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (25, N'Багажник алюминиевый', N'Аксессуары', 2100, 32, 12, 4, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (26, N'Набор шестигранников', N'Аксессуары', 430, 140, 50, 20, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (27, N'Болты крепёжные набор', N'Крепёж и расходники', 190, 360, 120, 50, N'набор')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (28, N'Смазка для цепи 100 мл', N'Крепёж и расходники', 260, 180, 60, 20, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (29, N'Коробка транспортировочная', N'Упаковка', 340, 85, 30, 10, N'шт')
+GO
+INSERT [dbo].[Components_uses] ([id], [Named_components], [Type_components], [Prices], [quantity_sklad], [min_quantity], [quantity_pack], [izmerenie]) VALUES (30, N'Защитный упаковочный комплект', N'Упаковка', 120, 210, 80, 20, N'компл')
+GO
+SET IDENTITY_INSERT [dbo].[Components_uses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ComponentSuppliers_uses] ON 
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (1, N'Алюминиевая рама City S', N'VeloParts Trade', 11850, 12)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (2, N'Алюминиевая рама City M', N'VeloParts Trade', 12120, 12)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (3, N'Алюминиевая рама Touring M', N'RideTech Components', 14450, 15)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (4, N'Алюминиевая рама Touring L', N'RideTech Components', 14840, 15)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (5, N'Стальная рама Kids 20', N'UrbanBike Supply', 9150, 10)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (6, N'Колёса 28 дюймов комплект', N'NordWheel', 7750, 9)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (7, N'Колёса 26 дюймов комплект', N'NordWheel', 7180, 9)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (8, N'Диск тормозной 160 мм', N'ProBrake Systems', 590, 7)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (9, N'Гидравлический тормоз комплект', N'ProBrake Systems', 3940, 10)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (10, N'Механический тормоз комплект', N'CycleMotion', 2620, 8)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (11, N'Кассета 9 скоростей', N'PedalLine', 1710, 11)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (12, N'Кассета 10 скоростей', N'PedalLine', 2280, 11)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (13, N'Цепь 9 скоростей', N'PedalLine', 1010, 6)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (14, N'Цепь 10 скоростей', N'PedalLine', 1320, 6)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (15, N'Шатуны 170 мм комплект', N'CycleMotion', 3380, 13)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (16, N'Руль городской алюминиевый', N'CycleMotion', 1260, 8)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (17, N'Руль туристический алюминиевый', N'CycleMotion', 1575, 8)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (18, N'Вынос руля 90 мм', N'CycleMotion', 910, 7)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (19, N'Подседельный штырь 27.2', N'RideTech Components', 810, 9)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (20, N'Седло комфорт', N'UrbanBike Supply', 1170, 8)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (21, N'Седло спортивное', N'UrbanBike Supply', 1380, 8)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (22, N'Фара передняя LED', N'GreenRoute Logistics', 690, 5)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (23, N'Фонарь задний LED', N'GreenRoute Logistics', 470, 5)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (24, N'Крылья пластиковые 28', N'UrbanBike Supply', 820, 6)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (25, N'Багажник алюминиевый', N'VeloParts Trade', 1980, 10)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (26, N'Набор шестигранников', N'PedalLine', 395, 4)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (27, N'Болты крепёжные набор', N'RideTech Components', 170, 4)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (28, N'Смазка для цепи 100 мл', N'CycleMotion', 230, 5)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (29, N'Коробка транспортировочная', N'GreenRoute Logistics', 315, 3)
+GO
+INSERT [dbo].[ComponentSuppliers_uses] ([id], [name_compon], [diler], [zakupoch_cenz], [postavka_day]) VALUES (30, N'Защитный упаковочный комплект', N'GreenRoute Logistics', 108, 3)
+GO
+SET IDENTITY_INSERT [dbo].[ComponentSuppliers_uses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ComponentTypes_uses] ON 
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (1, N'Рама', N'0,08%')
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (2, N'Колёсная группа', N'0,06%')
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (3, N'Тормозная система', N'0,05%')
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (4, N'Трансмиссия', N'0,07%')
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (5, N'Рулевая группа', N'0,04%')
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (6, N'Сиденье и подседел', N'0,03%')
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (7, N'Аксессуары', N'0,02%')
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (8, N'Крепёж и расходники', N'0,10%')
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (9, N'Упаковка', N'0,01%')
+GO
+INSERT [dbo].[ComponentTypes_uses] ([id], [type_comp], [procent_poter]) VALUES (10, N'Электрооборудование', N'0,09%')
+GO
+SET IDENTITY_INSERT [dbo].[ComponentTypes_uses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ProductionPlan_uses] ON 
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (1, N'2025-09', N'VeloMotion City 28 S', 18)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (2, N'2025-09', N'VeloMotion City 28 M', 16)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (3, N'2025-09', N'VeloMotion Tour 28 M', 12)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (4, N'2025-09', N'VeloMotion Tour 28 L', 10)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (5, N'2025-09', N'VeloMotion Kids 20', 14)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (6, N'2025-09', N'VeloMotion City Comfort S', 8)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (7, N'2025-09', N'VeloMotion City Comfort M', 8)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (8, N'2025-09', N'Набор базового обслуживания', 35)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (9, N'2025-09', N'Набор дорожного ремонта', 28)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (10, N'2025-09', N'VeloMotion Tour Expedition', 6)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (11, N'2025-09', N'VeloMotion City Lite', 20)
+GO
+INSERT [dbo].[ProductionPlan_uses] ([id], [period], [name_prod_plan], [plan_kolvo]) VALUES (12, N'2025-09', N'VeloMotion Urban Plus', 9)
+GO
+SET IDENTITY_INSERT [dbo].[ProductionPlan_uses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Products_uses] ON 
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (1, N'VM-001', N'Городской велосипед', N'VeloMotion City 28 S', 42990)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (2, N'VM-002', N'Городской велосипед', N'VeloMotion City 28 M', 43290)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (3, N'VM-003', N'Туристический велосипед', N'VeloMotion Tour 28 M', 56990)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (4, N'VM-004', N'Туристический велосипед', N'VeloMotion Tour 28 L', 57890)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (5, N'VM-005', N'Детский велосипед', N'VeloMotion Kids 20', 28990)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (6, N'VM-006', N'Комфорт-комплектация', N'VeloMotion City Comfort S', 45990)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (7, N'VM-007', N'Комфорт-комплектация', N'VeloMotion City Comfort M', 46290)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (8, N'VM-008', N'Сервисный набор', N'Набор базового обслуживания', 3490)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (9, N'VM-009', N'Сервисный набор', N'Набор дорожного ремонта', 3990)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (10, N'VM-010', N'Туристический велосипед', N'VeloMotion Tour Expedition', 61290)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (11, N'VM-011', N'Городской велосипед', N'VeloMotion City Lite', 40490)
+GO
+INSERT [dbo].[Products_uses] ([id], [artikul], [type_prod], [named_prod], [min_price_partner]) VALUES (12, N'VM-012', N'Комфорт-комплектация', N'VeloMotion Urban Plus', 48790)
+GO
+SET IDENTITY_INSERT [dbo].[Products_uses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ProductTypes_uses] ON 
+GO
+INSERT [dbo].[ProductTypes_uses] ([id], [type_prod_type], [koaff_type_prod]) VALUES (2, N'Городской велосипед', 1)
+GO
+INSERT [dbo].[ProductTypes_uses] ([id], [type_prod_type], [koaff_type_prod]) VALUES (3, N'Туристический велосипед', 1.15)
+GO
+INSERT [dbo].[ProductTypes_uses] ([id], [type_prod_type], [koaff_type_prod]) VALUES (4, N'Детский велосипед', 0.85)
+GO
+INSERT [dbo].[ProductTypes_uses] ([id], [type_prod_type], [koaff_type_prod]) VALUES (5, N'Сервисный набор', 0.7)
+GO
+INSERT [dbo].[ProductTypes_uses] ([id], [type_prod_type], [koaff_type_prod]) VALUES (6, N'Комфорт-комплектация', 1.05)
+GO
+SET IDENTITY_INSERT [dbo].[ProductTypes_uses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Roles_uses] ON 
+GO
+INSERT [dbo].[Roles_uses] ([id], [Id_role], [named_role], [opisanie]) VALUES (1, 1, N'Пользователь', N'Только просмотр справочников и списков комплектующих')
+GO
+INSERT [dbo].[Roles_uses] ([id], [Id_role], [named_role], [opisanie]) VALUES (2, 2, N'Менеджер', N'Просмотр, добавление и редактирование комплектующих и поставщиков')
+GO
+INSERT [dbo].[Roles_uses] ([id], [Id_role], [named_role], [opisanie]) VALUES (3, 3, N'Администратор', N'Полный доступ, включая пользователей, роли и производственный план')
+GO
+SET IDENTITY_INSERT [dbo].[Roles_uses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Suppliers_uses] ON 
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (1, N'VeloParts Trade', N'ООО', N'7704123456', 9, N'2019-03-12')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (2, N'CycleMotion', N'ООО', N'7710234567', 8, N'2020-05-18')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (3, N'NordWheel', N'ООО', N'7801345678', 8, N'2018-11-01')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (4, N'RideTech Components', N'ООО', N'7722456789', 10, N'2021-02-09')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (5, N'UrbanBike Supply', N'ИП', N'7813567890', 7, N'2022-06-14')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (6, N'ProBrake Systems', N'ООО', N'7734678901', 9, N'2020-09-27')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (7, N'GreenRoute Logistics', N'ООО', N'7745789012', 6, N'2023-01-23')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (8, N'PedalLine', N'ООО', N'7756890123', 8, N'2019-12-03')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (9, N'VeloParts Trade', N'ООО', N'7704123456', 9, N'2019-03-12')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (10, N'CycleMotion', N'ООО', N'7710234567', 8, N'2020-05-18')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (11, N'NordWheel', N'ООО', N'7801345678', 8, N'2018-11-01')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (12, N'RideTech Components', N'ООО', N'7722456789', 10, N'2021-02-09')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (13, N'UrbanBike Supply', N'ИП', N'7813567890', 7, N'2022-06-14')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (14, N'ProBrake Systems', N'ООО', N'7734678901', 9, N'2020-09-27')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (15, N'GreenRoute Logistics', N'ООО', N'7745789012', 6, N'2023-01-23')
+GO
+INSERT [dbo].[Suppliers_uses] ([id], [Named_suppliers], [type_suppliers], [INN], [raiting], [date_start_work]) VALUES (16, N'PedalLine', N'ООО', N'7756890123', 8, N'2019-12-03')
+GO
+SET IDENTITY_INSERT [dbo].[Suppliers_uses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Users_uses] ON 
+GO
+INSERT [dbo].[Users_uses] ([id], [login], [password], [role]) VALUES (1, N'user01', N'viewer01', N'Пользователь')
+GO
+INSERT [dbo].[Users_uses] ([id], [login], [password], [role]) VALUES (2, N'user02', N'viewer02', N'Пользователь')
+GO
+INSERT [dbo].[Users_uses] ([id], [login], [password], [role]) VALUES (3, N'manager01', N'manager01', N'Менеджер')
+GO
+INSERT [dbo].[Users_uses] ([id], [login], [password], [role]) VALUES (4, N'manager02', N'manager02', N'Менеджер')
+GO
+INSERT [dbo].[Users_uses] ([id], [login], [password], [role]) VALUES (5, N'admin', N'admin', N'Администратор')
+GO
+SET IDENTITY_INSERT [dbo].[Users_uses] OFF
+GO
+USE [master]
+GO
+ALTER DATABASE [b12] SET  READ_WRITE 
+GO
